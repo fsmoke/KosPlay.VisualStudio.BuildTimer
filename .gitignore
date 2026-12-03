@@ -55,3 +55,11 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+.vs/
+**/bin/
+**/obj/
+TestResults/
+build-*.log
+*.csproj.user
+*.suo
