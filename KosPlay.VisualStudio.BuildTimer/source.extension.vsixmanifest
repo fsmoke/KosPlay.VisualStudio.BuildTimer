@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
 
 Copyright (c) Microsoft Corporation. All rights reserved.
@@ -9,36 +8,39 @@ IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR
 PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.
 
 -->
-
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
-    <Metadata>
-        <Identity Id="KosPlay.VisualStudio.BuildTimer" Version="0.5.2" Language="en-US" Publisher="KosPlay" />
-        <DisplayName>KosPlay Build Timer</DisplayName>
-        <Description xml:space="preserve">KosPlay Build Timer measures solution and project build times in Visual Studio, displays a build timeline, and exports results to CSV. Maintained by KosPlay. Originally forked from Visual Studio Build Timer by Odysseas Petrocheilos: https://marketplace.visualstudio.com/items?itemName=OdysseasPetrocheilos.VisualStudioBuildTimer</Description>
-        <MoreInfo>https://bitbucket.org/odyxanthi/vs_buildtimer</MoreInfo>
-        <License>LICENCE.txt</License>
-        <Icon>icon.png</Icon>
-        <PreviewImage>preview.png</PreviewImage>
-        <Tags>build, timer, profiler</Tags>
-    </Metadata>
-    <Installation InstalledByMsi="false">
-        <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.14,)">
-          <ProductArchitecture>amd64</ProductArchitecture>
-        </InstallationTarget>
-        <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="[17.14,)">
-          <ProductArchitecture>amd64</ProductArchitecture>
-        </InstallationTarget>
-        <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[17.14,)">
-          <ProductArchitecture>amd64</ProductArchitecture>
-        </InstallationTarget>
-    </Installation>
-    <Dependencies>
-        <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="[4.8,)" />
-    </Dependencies>
-    <Assets>
-        <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
-    </Assets>
-    <Prerequisites>
-        <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.14,)" DisplayName="Visual Studio core editor" />
-    </Prerequisites>
+  <Metadata>
+    <Identity Id="KosPlay.VisualStudio.BuildTimer" Version="0.5.2" Language="en-US" Publisher="KosPlay" />
+    <DisplayName>KosPlay Build Timer</DisplayName>
+    <Description xml:space="preserve">KosPlay Build Timer measures solution and project build times in Visual Studio, displays a build timeline, and exports results to CSV. 
+
+Maintained by KosPlay. 
+
+Originally forked from Visual Studio Build Timer by Odysseas Petrocheilos: https://marketplace.visualstudio.com/items?itemName=OdysseasPetrocheilos.VisualStudioBuildTimer</Description>
+    <MoreInfo>https://bitbucket.org/odyxanthi/vs_buildtimer</MoreInfo>
+    <License>LICENCE.txt</License>
+    <Icon>icon.png</Icon>
+    <PreviewImage>preview.png</PreviewImage>
+    <Tags>build, timer, profiler</Tags>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.14,)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="[17.14,)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[17.14,)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="[4.8,)" d:Source="Manual" />
+  </Dependencies>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" d:Source="Project" d:ProjectName="%CurrentProject%" />
+  </Assets>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" DisplayName="Visual Studio core editor" Version="[17.14,)" />
+  </Prerequisites>
 </PackageManifest>
