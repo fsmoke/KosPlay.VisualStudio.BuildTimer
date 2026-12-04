@@ -52,7 +52,7 @@ use the MSTest APIs recommended by the analyzers.
 
 For debugging, set KosPlay.VisualStudio.BuildTimer as the startup project and press F5. This
 deploys the extension to the experimental instance and launches devenv.exe
-with /rootsuffix Exp. Open **View > Other Windows > Build Timer** there,
+with /rootsuffix Exp. Open **View > Other Windows > KosPlay Build Timer** there,
 build/rebuild a solution containing several projects, and check the project
 durations, success flags, timeline, and CSV export. Installation and this UI
 smoke test remain manual checks.
