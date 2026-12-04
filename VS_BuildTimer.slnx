@@ -1,7 +1,0 @@
-<Solution>
-  <Folder Name="/Solution Items/">
-    <Project Path="VS_BuildTimer/VS_BuildTimer.csproj" Id="e7729c46-9822-4d2c-be5b-5c4aac2fea82" />
-    <Project Path="VS_BuildTimerTests/VS_BuildTimer_Tests.csproj" />
-    <Project Path="WinFormsControls/WinFormsControls.csproj" Id="f540a15f-5140-47e1-93a1-62ae66dafb32" />
-  </Folder>
-</Solution>

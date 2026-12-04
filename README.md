@@ -1,4 +1,4 @@
-# Visual Studio Build Timer
+# KosPlay.VisualStudio.BuildTimer
 
 A Visual Studio extension that measures solution builds and shows the time spent
 building each project, with a timeline and CSV export.
@@ -9,7 +9,7 @@ The Marketplace page also contains the original user guide.
 
 ## Development with Visual Studio 2026
 
-Open VS_BuildTimer.slnx in Visual Studio 2026. This is the only solution file.
+Open KosPlay.VisualStudio.BuildTimer.slnx in Visual Studio 2026. This is the only solution file.
 The build is verified with Community 18.11.
 
 Install the **Visual Studio extension development** and **.NET desktop development**
@@ -38,19 +38,19 @@ assemblies at runtime; they are excluded from the VSIX payload. See Microsoft's
 From a **Developer PowerShell for VS 2026**:
 
 ~~~powershell
-msbuild .\VS_BuildTimer.slnx /restore /t:Rebuild /p:Configuration=Debug /p:DeployExtension=false
-msbuild .\VS_BuildTimer.slnx /restore /t:Rebuild /p:Configuration=Release /p:DeployExtension=false
-vstest.console.exe .\VS_BuildTimerTests\bin\Release\net48\ToolWindowTests.dll
+msbuild .\KosPlay.VisualStudio.BuildTimer.slnx /restore /t:Rebuild /p:Configuration=Debug /p:DeployExtension=false
+msbuild .\KosPlay.VisualStudio.BuildTimer.slnx /restore /t:Rebuild /p:Configuration=Release /p:DeployExtension=false
+vstest.console.exe .\KosPlay.VisualStudio.BuildTimer.Tests\bin\Release\net48\KosPlay.VisualStudio.BuildTimer.Tests.dll
 ~~~
 
 Use Visual Studio's MSBuild because WPF and VSIX packaging need the full
 .NET Framework toolchain. The installer is created at
-VS_BuildTimer\bin\Release\VS_BuildTimer.vsix.
+KosPlay.VisualStudio.BuildTimer\bin\Release\KosPlay.VisualStudio.BuildTimer.vsix.
 
 Tests explicitly enable parallel execution at method level. Their assertions
 use the MSTest APIs recommended by the analyzers.
 
-For debugging, set VS_BuildTimer as the startup project and press F5. This
+For debugging, set KosPlay.VisualStudio.BuildTimer as the startup project and press F5. This
 deploys the extension to the experimental instance and launches devenv.exe
 with /rootsuffix Exp. Open **View > Other Windows > Build Timer** there,
 build/rebuild a solution containing several projects, and check the project
