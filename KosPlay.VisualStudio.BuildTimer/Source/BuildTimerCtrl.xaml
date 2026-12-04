@@ -5,13 +5,107 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:avalonDock="http://schemas.xceed.com/wpf/xaml/avalondock"
              xmlns:controls="clr-namespace:KosPlay.VisualStudio.BuildTimer.Controls;assembly=KosPlay.VisualStudio.BuildTimer.Controls"
-             mc:Ignorable="d" 
+             Loaded="OnLoaded" Unloaded="OnUnloaded"
+             Background="{DynamicResource BuildTimer.Background}"
+             Foreground="{DynamicResource BuildTimer.Foreground}" mc:Ignorable="d"
              d:DesignHeight="480" d:DesignWidth="640">
     <UserControl.Resources>
-        <CollectionViewSource x:Key="ProjectCollectionViewSource" Source="{Binding MyDataSource}" />
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/KosPlay.VisualStudio.BuildTimer;component/Source/BuildTimerStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <CollectionViewSource x:Key="ProjectCollectionViewSource" Source="{Binding MyDataSource}" />
+            <SolidColorBrush x:Key="BuildTimer.Background" Color="White" />
+            <SolidColorBrush x:Key="BuildTimer.Foreground" Color="Black" />
+            <SolidColorBrush x:Key="BuildTimer.AlternatingBackground" Color="#F0F0F0" />
+            <SolidColorBrush x:Key="BuildTimer.HeaderBackground" Color="#E0E0E0" />
+            <SolidColorBrush x:Key="BuildTimer.Border" Color="Gray" />
+            <SolidColorBrush x:Key="BuildTimer.SelectionBackground" Color="DodgerBlue" />
+            <SolidColorBrush x:Key="BuildTimer.SelectionForeground" Color="White" />
+            <Style TargetType="{x:Type Label}">
+                <Setter Property="Foreground" Value="{DynamicResource BuildTimer.Foreground}" />
+            </Style>
+            <Style TargetType="{x:Type TextBox}">
+                <Setter Property="Background" Value="{DynamicResource BuildTimer.Background}" />
+                <Setter Property="Foreground" Value="{DynamicResource BuildTimer.Foreground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BuildTimer.Border}" />
+                <Setter Property="SelectionBrush" Value="{DynamicResource BuildTimer.SelectionBackground}" />
+            </Style>
+            <Style TargetType="{x:Type ContextMenu}">
+                <Setter Property="Background" Value="{DynamicResource BuildTimer.Background}" />
+                <Setter Property="Foreground" Value="{DynamicResource BuildTimer.Foreground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BuildTimer.Border}" />
+            </Style>
+            <Style x:Key="BuildTimer.Cell" TargetType="{x:Type DataGridCell}">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{DynamicResource BuildTimer.Foreground}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource BuildTimer.SelectionBackground}" />
+                        <Setter Property="Foreground" Value="{DynamicResource BuildTimer.SelectionForeground}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="BuildTimer.SucceededCell" TargetType="{x:Type DataGridCell}"
+                   BasedOn="{StaticResource BuildTimer.Cell}">
+                <Setter Property="BorderThickness" Value="2" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding BuildSucceeded}" Value="False">
+                        <Setter Property="Background" Value="#FFA6A6" />
+                        <Setter Property="Foreground" Value="Black" />
+                    </DataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding BuildSucceeded}" Value="False" />
+                            <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}}" Value="True" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="BorderBrush" Value="{DynamicResource BuildTimer.SelectionBackground}" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="BuildTimer.DockTab" TargetType="{x:Type TabItem}">
+                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+                <Setter Property="ToolTip" Value="{Binding ToolTip}" />
+                <Setter Property="Foreground" Value="{DynamicResource BuildTimer.Foreground}" />
+                <Setter Property="Background" Value="{DynamicResource BuildTimer.Background}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BuildTimer.Border}" />
+                <Setter Property="Padding" Value="6,3" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TabItem}">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="1" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource BuildTimer.AlternatingBackground}" />
+                    </Trigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="BorderBrush" Value="{DynamicResource BuildTimer.SelectionBackground}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="BuildTimer.DocumentPane" TargetType="{x:Type avalonDock:LayoutDocumentPaneControl}"
+                   BasedOn="{StaticResource DocumentPaneControlStyle}">
+                <Setter Property="Template" Value="{StaticResource BuildTimer.DocumentPaneTemplate}" />
+                <Setter Property="ItemContainerStyle" Value="{StaticResource BuildTimer.DockTab}" />
+            </Style>
+            <Style x:Key="BuildTimer.AnchorablePane" TargetType="{x:Type avalonDock:LayoutAnchorablePaneControl}"
+                   BasedOn="{StaticResource AnchorablePaneControlStyle}">
+                <Setter Property="ItemContainerStyle" Value="{StaticResource BuildTimer.DockTab}" />
+            </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
     <avalonDock:DockingManager Grid.Column="1" x:Name="DManager" SizeChanged="DManager_SizeChanged"
-                               Background="White">
+                               Background="{DynamicResource BuildTimer.Background}" Foreground="{DynamicResource BuildTimer.Foreground}"
+                               DocumentPaneControlStyle="{StaticResource BuildTimer.DocumentPane}"
+                               AnchorablePaneControlStyle="{StaticResource BuildTimer.AnchorablePane}">
         <avalonDock:LayoutRoot>
             <avalonDock:LayoutPanel Orientation="Horizontal">
                 <avalonDock:LayoutDocumentPane x:Name="MainPane"  DockWidth="*">
@@ -25,18 +119,25 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <DataGrid Grid.Row="0" Grid.Column="0" Name="BuildInfoGrid" AutoGenerateColumns="False"
+                            <DataGrid Grid.Row="0" Grid.Column="0" Name="BuildInfoGrid" AutoGenerateColumns="False" Style="{StaticResource BuildTimer.Grid}"
                                       ItemsSource="{Binding Source={StaticResource ProjectCollectionViewSource}}" 
                                       HorizontalAlignment="Stretch" VerticalAlignment="Top"
-                                      Margin="2" IsReadOnly="True">
+                                      Margin="2" IsReadOnly="True" AlternationCount="2"
+                                      Background="{DynamicResource BuildTimer.Background}" Foreground="{DynamicResource BuildTimer.Foreground}"
+                                      RowBackground="{DynamicResource BuildTimer.Background}"
+                                      AlternatingRowBackground="{DynamicResource BuildTimer.AlternatingBackground}"
+                                      BorderBrush="{DynamicResource BuildTimer.Border}"
+                                      HorizontalGridLinesBrush="{DynamicResource BuildTimer.Border}"
+                                      VerticalGridLinesBrush="{DynamicResource BuildTimer.Border}"
+                                      CellStyle="{StaticResource BuildTimer.Cell}">
                                 <DataGrid.Columns>
+                                    <DataGridTextColumn CellStyle="{StaticResource BuildTimer.SucceededCell}" Header="Succeeded" Binding="{Binding Path=BuildSucceeded, TargetNullValue=' ? '}"/>
                                     <DataGridTextColumn Header="Project" Binding="{Binding Path=ProjectName}"/>
                                     <DataGridTextColumn Header="Configuration" Binding="{Binding Path=Configuration, TargetNullValue=' ? '}"/>
                                     <DataGridTextColumn Header="Start time (absolute)" Binding="{Binding Path=BuildStartTime, TargetNullValue=' ? '}"/>
                                     <DataGridTextColumn Header="Start time" Binding="{Binding Path=BuildStartTime_Relative, StringFormat={}{0:hh':'mm':'ss'.'f}, TargetNullValue=' ? '}"/>
                                     <DataGridTextColumn Header="Duration" Binding="{Binding Path=BuildDuration, StringFormat={}{0:hh':'mm':'ss'.'f}, TargetNullValue=' ? '}"/>
                                     <DataGridTextColumn Header="End time" Binding="{Binding Path=BuildEndTime_Relative, StringFormat={}{0:hh':'mm':'ss'.'f}, TargetNullValue=' ? '}"/>
-                                    <DataGridTextColumn Header="Succeeded" Binding="{Binding Path=BuildSucceeded, TargetNullValue=' ? '}"/>
                                 </DataGrid.Columns>
                                 <DataGrid.ContextMenu>
                                     <ContextMenu>
@@ -44,7 +145,7 @@
                                     </ContextMenu>
                                 </DataGrid.ContextMenu>
                             </DataGrid>
-                            <GridSplitter Grid.Row="1" Height="5" HorizontalAlignment="Stretch" />
+                            <GridSplitter Background="{DynamicResource BuildTimer.Border}" Grid.Row="1" Height="5" HorizontalAlignment="Stretch" />
                             <TextBox Grid.Row="2" Grid.Column="0" x:Name="OutputWindow" IsReadOnly="True">
                                 <TextBox.ContextMenu>
                                     <ContextMenu>
@@ -68,7 +169,7 @@
                                     <DrawingBrush Viewport="0,0,8,8" ViewportUnits="Absolute" TileMode="Tile">
                                         <DrawingBrush.Drawing>
                                             <DrawingGroup>
-                                                <GeometryDrawing Brush="DarkBlue">
+                                                <GeometryDrawing Brush="{DynamicResource BuildTimer.Border}">
                                                     <GeometryDrawing.Geometry>
                                                         <GeometryGroup>
                                                             <RectangleGeometry Rect="0,0,50,50" />

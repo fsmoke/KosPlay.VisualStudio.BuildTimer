@@ -30,6 +30,44 @@ namespace KosPlay.VisualStudio.BuildTimer.Controls
             UpdateChart();
         }
 
+
+        public void ApplyTheme(Color background, Color foreground, Color border)
+        {
+            BackColor = background;
+            ForeColor = foreground;
+            timelineCtrlLayout.BackColor = background;
+            chartAreaPanel.BackColor = background;
+            zoomAreaLayout.BackColor = background;
+            zoomTrackbar.BackColor = background;
+            pictureBox1.BackColor = background;
+            pictureBox2.BackColor = background;
+            timelineChart.BackColor = background;
+            timelineChart.ForeColor = foreground;
+            timelineChart.BorderlineColor = border;
+
+            foreach (Charting.ChartArea area in timelineChart.ChartAreas)
+            {
+                area.BackColor = background;
+                area.BorderColor = border;
+                foreach (var axis in new[] { area.AxisX, area.AxisY, area.AxisX2, area.AxisY2 })
+                {
+                    axis.LabelStyle.ForeColor = foreground;
+                    axis.TitleForeColor = foreground;
+                    axis.LineColor = border;
+                    axis.MajorGrid.LineColor = border;
+                    axis.MinorGrid.LineColor = border;
+                    axis.MajorTickMark.LineColor = foreground;
+                    axis.MinorTickMark.LineColor = foreground;
+                }
+            }
+            foreach (Charting.Legend legend in timelineChart.Legends)
+            {
+                legend.BackColor = background;
+                legend.ForeColor = foreground;
+            }
+            timelineChart.Invalidate();
+        }
+
         public Charting.Chart Chart { get { return this.timelineChart; } }
 
         public List<ProjectInfo> ChartData

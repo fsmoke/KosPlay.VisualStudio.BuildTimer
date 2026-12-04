@@ -9,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 
 using Microsoft.VisualStudio.Shell;
+using Microsoft.VisualStudio.PlatformUI;
 
 namespace KosPlay.VisualStudio.BuildTimer
 {
@@ -46,6 +47,95 @@ namespace KosPlay.VisualStudio.BuildTimer
             InitializeComponent();
             this.UpdateUI(new List<ProjectBuildInfo>());
             this.OutputString(BuildTimerPackage.GetVersionString());
+        }
+
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+            if (m_disposed || m_themeSubscribed)
+                return;
+
+            VSColorTheme.ThemeChanged += OnThemeChanged;
+            m_themeSubscribed = true;
+            ApplyTheme();
+        }
+
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            UnsubscribeFromThemeChanges();
+        }
+
+        private void UnsubscribeFromThemeChanges()
+        {
+            if (!m_themeSubscribed)
+                return;
+
+            VSColorTheme.ThemeChanged -= OnThemeChanged;
+            m_themeSubscribed = false;
+        }
+
+        private void OnThemeChanged(ThemeChangedEventArgs e)
+        {
+            ApplyThemeAsync().FileAndForget("KosPlay.VisualStudio.BuildTimer/ApplyTheme");
+        }
+
+        private async System.Threading.Tasks.Task ApplyThemeAsync()
+        {
+            // Theme notifications can arrive off the UI thread.
+            await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
+            if (m_themeSubscribed && !m_disposed)
+                ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+            var background = VSColorTheme.GetThemedColor(EnvironmentColors.ToolWindowBackgroundColorKey);
+            var foreground = VSColorTheme.GetThemedColor(EnvironmentColors.ToolWindowTextColorKey);
+            var border = VSColorTheme.GetThemedColor(EnvironmentColors.ToolWindowBorderColorKey);
+            var selection = VSColorTheme.GetThemedColor(EnvironmentColors.SystemHighlightColorKey);
+            var selectionText = VSColorTheme.GetThemedColor(EnvironmentColors.SystemHighlightTextColorKey);
+            var alternating = System.Drawing.Color.FromArgb(
+                (background.R * 94 + foreground.R * 6) / 100,
+                (background.G * 94 + foreground.G * 6) / 100,
+                (background.B * 94 + foreground.B * 6) / 100);
+
+            var header = System.Drawing.Color.FromArgb(
+                (background.R * 86 + foreground.R * 14) / 100,
+                (background.G * 86 + foreground.G * 14) / 100,
+                (background.B * 86 + foreground.B * 14) / 100);
+
+            SetThemeBrush("BuildTimer.HeaderBackground", header);
+            SetThemeBrush("BuildTimer.Background", background);
+            SetThemeBrush("BuildTimer.Foreground", foreground);
+            SetThemeBrush("BuildTimer.AlternatingBackground", alternating);
+            SetThemeBrush("BuildTimer.Border", border);
+            SetThemeBrush("BuildTimer.SelectionBackground", selection);
+            SetThemeBrush("BuildTimer.SelectionForeground", selectionText);
+
+            // AvalonDock's generic templates also use WPF system brush keys.
+            foreach (var key in new[] { SystemColors.ControlBrushKey, SystemColors.WindowBrushKey,
+                SystemColors.ActiveCaptionBrushKey, SystemColors.InactiveCaptionBrushKey,
+                SystemColors.GradientActiveCaptionBrushKey, SystemColors.GradientInactiveCaptionBrushKey })
+                SetThemeBrush(key, background);
+            foreach (var key in new[] { SystemColors.ControlTextBrushKey, SystemColors.WindowTextBrushKey,
+                SystemColors.ActiveCaptionTextBrushKey, SystemColors.InactiveCaptionTextBrushKey })
+                SetThemeBrush(key, foreground);
+            SetThemeBrush(SystemColors.ControlDarkBrushKey, border);
+            SetThemeBrush(SystemColors.GrayTextBrushKey, border);
+            SetThemeBrush(SystemColors.HighlightBrushKey, selection);
+            SetThemeBrush(SystemColors.HighlightTextBrushKey, selectionText);
+
+            WinFormChartCtrl.ApplyTheme(background, foreground, border);
+        }
+
+        private void SetThemeBrush(object key, System.Drawing.Color color)
+        {
+            var brush = new System.Windows.Media.SolidColorBrush(
+                System.Windows.Media.Color.FromArgb(color.A, color.R, color.G, color.B));
+            brush.Freeze();
+            Resources[key] = brush;
         }
 
         public void Initialize(IBuildInfoExtractionStrategy infoExtractor, SettingsManager settingsManager)
@@ -228,7 +318,11 @@ namespace KosPlay.VisualStudio.BuildTimer
             if (m_buildInfoExtractor != null)
                 m_buildInfoExtractor.BuildInfoUpdated -= OnBuildInfoUpdated;
             WinFormChartCtrl.ZoomLevelChanged -= OnZoomLevelChanged;
+            m_disposed = true;
+            UnsubscribeFromThemeChanges();
         }
+        private bool m_themeSubscribed;
+        private bool m_disposed;
         private readonly BuildTimerWindowPane m_windowPane;
         private readonly ViewModel m_viewModel;
         private IBuildInfoExtractionStrategy m_buildInfoExtractor;

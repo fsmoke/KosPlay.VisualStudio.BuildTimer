@@ -1,0 +1,249 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:avalonDock="http://schemas.xceed.com/wpf/xaml/avalondock">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/DotNetProjects.Wpf.AvalonDock;component/themes/generic.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="Background" Value="{DynamicResource BuildTimer.HeaderBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource BuildTimer.Foreground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BuildTimer.Border}" />
+        <Setter Property="BorderThickness" Value="0,0,1,2" />
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="MinWidth" Value="32" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                    <Grid>
+                        <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter VerticalAlignment="Center"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  RecognizesAccessKey="True" />
+                                <Path x:Name="SortIndicator" Grid.Column="1" Margin="6,0,0,0"
+                                      VerticalAlignment="Center" Fill="{TemplateBinding Foreground}"
+                                      Data="M 0,4 L 4,0 8,4 Z" Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <Thumb x:Name="PART_LeftHeaderGripper" HorizontalAlignment="Left" Width="5"
+                               Cursor="SizeWE" Opacity="0" />
+                        <Thumb x:Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Width="5"
+                               Cursor="SizeWE" Opacity="0" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HeaderBorder" Property="BorderBrush" Value="{DynamicResource BuildTimer.SelectionBackground}" />
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Ascending">
+                            <Setter TargetName="SortIndicator" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Descending">
+                            <Setter TargetName="SortIndicator" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SortIndicator" Property="Data" Value="M 0,0 L 4,4 8,0 Z" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Own scroll-viewer chrome avoids the system theme's light DataGrid frame. -->
+    <ControlTemplate x:Key="BuildTimer.GridScrollTemplate" TargetType="{x:Type ScrollViewer}">
+        <Grid Background="{TemplateBinding Background}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter">
+                <DataGridColumnHeadersPresenter.Style>
+                    <Style TargetType="{x:Type DataGridColumnHeadersPresenter}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HeadersVisibility, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" Value="None">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGridColumnHeadersPresenter.Style>
+            </DataGridColumnHeadersPresenter>
+            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Grid.Row="1"
+                                    CanContentScroll="{TemplateBinding CanContentScroll}"
+                                    Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Column="1" Grid.Row="1" Orientation="Vertical"
+                       Background="{DynamicResource BuildTimer.Background}"
+                       Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}"
+                       Value="{Binding VerticalOffset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" />
+            <ScrollBar x:Name="PART_HorizontalScrollBar" Grid.Row="2" Orientation="Horizontal"
+                       Background="{DynamicResource BuildTimer.Background}"
+                       Maximum="{TemplateBinding ScrollableWidth}" ViewportSize="{TemplateBinding ViewportWidth}"
+                       Value="{Binding HorizontalOffset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                       Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" />
+        </Grid>
+    </ControlTemplate>
+    <Style x:Key="BuildTimer.Grid" TargetType="{x:Type DataGrid}">
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGrid}">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+                        <ScrollViewer x:Name="DG_ScrollViewer" Focusable="False" CanContentScroll="True"
+                                      Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                      Template="{StaticResource BuildTimer.GridScrollTemplate}">
+                            <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </ScrollViewer>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="HasItems" Value="False">
+                <Setter Property="HeadersVisibility" Value="None" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="BuildTimer.DockButton" TargetType="{x:Type ButtonBase}">
+        <Setter Property="Foreground" Value="{DynamicResource BuildTimer.Foreground}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ButtonBase}">
+                    <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource BuildTimer.AlternatingBackground}" />
+                            <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource BuildTimer.Border}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource BuildTimer.SelectionBackground}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type avalonDock:AnchorablePaneTitle}">
+        <Setter Property="Background" Value="{DynamicResource BuildTimer.HeaderBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource BuildTimer.Foreground}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type avalonDock:AnchorablePaneTitle}">
+                    <Border Background="{TemplateBinding Background}" Padding="4,2">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <avalonDock:DropDownControlArea
+                                DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
+                                DropDownContextMenuDataContext="{Binding LayoutItem, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ContentPresenter Content="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}"
+                                    ContentTemplate="{Binding Model.Root.Manager.AnchorableTitleTemplate, RelativeSource={RelativeSource TemplatedParent}}"
+                                    ContentTemplateSelector="{Binding Model.Root.Manager.AnchorableTitleTemplateSelector, RelativeSource={RelativeSource TemplatedParent}}" />
+                            </avalonDock:DropDownControlArea>
+                            <avalonDock:DropDownButton Grid.Column="1" ToolTip="Window Position" Style="{StaticResource BuildTimer.DockButton}"
+                                DropDownContextMenu="{Binding Model.Root.Manager.AnchorableContextMenu, RelativeSource={RelativeSource TemplatedParent}}"
+                                DropDownContextMenuDataContext="{Binding LayoutItem, RelativeSource={RelativeSource TemplatedParent}}">
+                                <Path Width="8" Height="5" Stretch="Fill" Data="M 0,0 L 4,4 8,0 Z"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}" />
+                            </avalonDock:DropDownButton>
+                            <Button x:Name="PART_AutoHidePin" Grid.Column="2" ToolTip="Auto Hide"
+                                    Command="{Binding LayoutItem.AutoHideCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Style="{StaticResource BuildTimer.DockButton}"
+                                    Visibility="{Binding IsEnabled, RelativeSource={RelativeSource Self}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Path Width="10" Height="11" Stretch="Uniform" Data="M 2,1 L 8,1 M 3,1 L 3,5 1,7 9,7 7,5 7,1 M 5,7 L 5,11"
+                                      StrokeThickness="1.2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}" />
+                            </Button>
+                            <Button x:Name="PART_HidePin" Grid.Column="3" ToolTip="Hide"
+                                    Command="{Binding LayoutItem.HideCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Style="{StaticResource BuildTimer.DockButton}"
+                                    Visibility="{Binding IsEnabled, RelativeSource={RelativeSource Self}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Path Width="8" Height="8" Stretch="Fill" Data="M 0,0 L 8,8 M 8,0 L 0,8"
+                                      StrokeThickness="1.2" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}" />
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Model.IsAutoHidden, RelativeSource={RelativeSource Self}}" Value="True">
+                            <Setter TargetName="PART_AutoHidePin" Property="LayoutTransform">
+                                <Setter.Value><RotateTransform Angle="90" /></Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Model.CanClose, RelativeSource={RelativeSource Self}}" Value="True">
+                            <Setter TargetName="PART_HidePin" Property="Command"
+                                    Value="{Binding LayoutItem.CloseCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Setter TargetName="PART_HidePin" Property="ToolTip" Value="Close" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ControlTemplate x:Key="BuildTimer.DocumentPaneTemplate" TargetType="{x:Type avalonDock:LayoutDocumentPaneControl}">
+        <Grid Background="{DynamicResource BuildTimer.Background}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Background="{DynamicResource BuildTimer.HeaderBackground}"
+                  Visibility="{Binding Model.ShowHeader, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <avalonDock:DocumentPaneTabPanel x:Name="HeaderPanel" IsItemsHost="True" />
+                <avalonDock:DropDownButton Grid.Column="1" ToolTip="Active Files" Style="{StaticResource BuildTimer.DockButton}"
+                                          DropDownContextMenuDataContext="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}">
+                    <avalonDock:DropDownButton.DropDownContextMenu>
+                        <avalonDock:ContextMenuEx ItemsSource="{Binding Children}">
+                            <avalonDock:ContextMenuEx.ItemContainerStyle>
+                                <Style TargetType="{x:Type MenuItem}">
+                                    <Setter Property="Header" Value="{Binding Title}" />
+                                    <Setter Property="Command" Value="{Binding Converter={StaticResource ActivateCommandLayoutItemFromLayoutModelConverter}}" />
+                                </Style>
+                            </avalonDock:ContextMenuEx.ItemContainerStyle>
+                        </avalonDock:ContextMenuEx>
+                    </avalonDock:DropDownButton.DropDownContextMenu>
+                    <Path Width="8" Height="5" Stretch="Fill" Data="M 0,0 L 4,4 8,0 Z"
+                          Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}" />
+                </avalonDock:DropDownButton>
+            </Grid>
+            <ContentPresenter x:Name="PART_SelectedContentHost" Grid.Row="1" ContentSource="SelectedContent"
+                              Margin="{TemplateBinding Padding}" />
+        </Grid>
+    </ControlTemplate>
+</ResourceDictionary>
