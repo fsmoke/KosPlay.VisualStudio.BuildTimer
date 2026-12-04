@@ -8,7 +8,7 @@
         <Parent guid="guidSHLMainMenu" id="IDG_VS_WNDO_OTRWNDWS1" />
         <Icon guid="guidImages" id="timerPic" />
         <Strings>
-          <ButtonText>&amp;Build Timer</ButtonText>
+          <ButtonText>&amp;KosPlay Build Timer</ButtonText>
         </Strings>
       </Button>
     </Buttons>

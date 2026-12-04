@@ -12,9 +12,9 @@ PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.
 
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
     <Metadata>
-        <Identity Id="KosPlay.VisualStudio.BuildTimer" Version="0.5.1" Language="en-US" Publisher="Odysseas Petrocheilos" />
-        <DisplayName>KosPlay.VisualStudio.BuildTimer</DisplayName>
-        <Description xml:space="preserve">Times the build of your Visual Studio solution and shows how much time is spent building each project.</Description>
+        <Identity Id="KosPlay.VisualStudio.BuildTimer" Version="0.5.1" Language="en-US" Publisher="KosPlay" />
+        <DisplayName>KosPlay Build Timer</DisplayName>
+        <Description xml:space="preserve">KosPlay Build Timer measures solution and project build times in Visual Studio, displays a build timeline, and exports results to CSV. Maintained by KosPlay. Originally forked from Visual Studio Build Timer by Odysseas Petrocheilos: https://marketplace.visualstudio.com/items?itemName=OdysseasPetrocheilos.VisualStudioBuildTimer</Description>
         <MoreInfo>https://bitbucket.org/odyxanthi/vs_buildtimer</MoreInfo>
         <License>LICENCE.txt</License>
         <Icon>icon.png</Icon>

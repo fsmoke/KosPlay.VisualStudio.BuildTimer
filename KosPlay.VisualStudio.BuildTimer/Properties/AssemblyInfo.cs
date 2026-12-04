@@ -6,9 +6,9 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("KosPlay.VisualStudio.BuildTimer")]
-[assembly: AssemblyDescription("KosPlay.VisualStudio.BuildTimer")]
+[assembly: AssemblyDescription("KosPlay Build Timer measures solution and project build times, displays a build timeline, and exports results to CSV. Originally forked from Visual Studio Build Timer by Odysseas Petrocheilos.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
+[assembly: AssemblyCompany("KosPlay")]
 [assembly: AssemblyProduct("KosPlay.VisualStudio.BuildTimer")]
 [assembly: AssemblyCopyright("Copyright ©  2018")]
 [assembly: AssemblyTrademark("")]
