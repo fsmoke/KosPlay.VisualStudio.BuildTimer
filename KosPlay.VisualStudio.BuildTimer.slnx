@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <Project Path="KosPlay.VisualStudio.BuildTimer/KosPlay.VisualStudio.BuildTimer.csproj" Id="e7729c46-9822-4d2c-be5b-5c4aac2fea82" />
+    <Project Path="KosPlay.VisualStudio.BuildTimer.Tests/KosPlay.VisualStudio.BuildTimer.Tests.csproj" />
+    <Project Path="KosPlay.VisualStudio.BuildTimer.Controls/KosPlay.VisualStudio.BuildTimer.Controls.csproj" Id="f540a15f-5140-47e1-93a1-62ae66dafb32" />
+  </Folder>
+</Solution>
